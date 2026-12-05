@@ -80,6 +80,8 @@
 
   users.defaultUserShell = pkgs.fish;
 
+  networking.firewall.checkReversePath = "strict";
+
   swapDevices = [
     {
       device = "/var/lib/swapfile";

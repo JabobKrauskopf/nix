@@ -7,6 +7,7 @@
 {
   imports = [
     ./docker.nix
+    ./grp.nix
     ./python.nix
     ./rust.nix
   ];

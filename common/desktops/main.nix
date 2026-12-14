@@ -15,7 +15,11 @@
     ../programs/spotify.nix
     ../programs/fluxer
     ../programs/bambu-studio.nix
+    ../programs/minecraft.nix
   ];
+
+  services.resolved.enable = true;
+  networking.networkmanager.dns = "systemd-resolved";
 
   environment.systemPackages =
     with pkgs;

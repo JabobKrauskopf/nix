@@ -81,4 +81,6 @@
       NumLock=0
     '';
   };
+
+  boot.tmp.cleanOnBoot = true;
 }

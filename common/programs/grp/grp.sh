@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-parent="$(dirname "$(git rev-parse --show-toplevel)")"
+toplevel="$(git rev-parse --show-toplevel)"
+parent="$(dirname "$toplevel")"
 project="$parent/graphrecords"
 repository="$parent/graphrecords-private/.git"
 private() { git --git-dir="$repository" --work-tree="$project" "$@"; }
@@ -26,7 +27,7 @@ if [ ! -e AGENTS.md ]; then
   exit 1
 fi
 
-private add -f proposals context .codex ':!*.DS_Store'
+private add -f proposals context ':!*.DS_Store'
 private add -u
 private diff --cached --quiet || private commit -m "sync from $(uname -n)"
 private pull --rebase

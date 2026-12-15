@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "git-private": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797300454,
+        "narHash": "sha256-uQwEneN9pnfmHRPS0MAvC1Ggsw5HUWWblfX3MPSATGo=",
+        "ref": "refs/heads/main",
+        "rev": "b8f427f42e96ee956a51243b8be2b872fc4a4f0b",
+        "revCount": 4,
+        "type": "git",
+        "url": "ssh://git@github.com/medmodels/git-private"
+      },
+      "original": {
+        "type": "git",
+        "url": "ssh://git@github.com/medmodels/git-private"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -99,6 +119,7 @@
     "root": {
       "inputs": {
         "disko": "disko",
+        "git-private": "git-private",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",

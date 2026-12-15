@@ -33,6 +33,13 @@ let
     # otherwise the WebKit login view reports "TLS support is not available".
     profile = ''
       export GIO_EXTRA_MODULES=${pkgs.glib-networking}/lib/gio/modules
+
+      # NVIDIA + Wayland: WebKit's DMA-BUF renderer fails ("Failed to create GBM
+      # buffer"), leaving the splash and home screen black. Disable it and run
+      # through XWayland.
+      export WEBKIT_DISABLE_DMABUF_RENDERER=1
+      export WEBKIT_DISABLE_COMPOSITING_MODE=1
+      export GDK_BACKEND=x11
     '';
 
     extraInstallCommands = ''
@@ -45,4 +52,12 @@ let
 in
 {
   environment.systemPackages = [ bambu-studio ];
+
+  # The printer announces itself (SSDP-like broadcast) to UDP 1990/2021; without
+  # these open, Studio can't discover the printer on the LAN (error -6010).
+  # https://wiki.bambulab.com/en/general/printer-network-ports
+  networking.firewall.allowedUDPPorts = [
+    1990
+    2021
+  ];
 }

@@ -15,6 +15,11 @@
       inputs.home-manager.follows = "home-manager";
     };
 
+    git-private = {
+      url = "git+ssh://git@github.com/medmodels/git-private";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";

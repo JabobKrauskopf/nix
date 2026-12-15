@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   otherPkgs,
   ...
 }:
@@ -7,7 +8,6 @@
 {
   imports = [
     ./docker.nix
-    ./grp
     ./python.nix
     ./rust.nix
   ];
@@ -17,6 +17,7 @@
     with otherPkgs;
     [
       nixpkgs-unstable.claude-code
+      inputs.git-private.packages.${pkgs.stdenv.hostPlatform.system}.default
       uv
     ];
 
